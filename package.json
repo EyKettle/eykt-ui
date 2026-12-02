@@ -32,8 +32,8 @@
     "theme:generate": "tsx scripts/theme/build.ts",
     "css-types": "typed-scss-modules \"src/**/*.module.scss\" --exportType default --nameFormat camel",
     "css-types:check": "typed-scss-modules \"src/**/*.module.scss\" --exportType default --nameFormat camel --listDifferent",
-    "check": "tsc -p tsconfig.lib.json",
-    "lint": "oxlint -c oxlint.config.mts src preview"
+    "check": "tsc -p tsconfig.lib.json && tsc -p tsconfig.scripts.json",
+    "lint": "oxlint -c oxlint.config.mts src preview scripts"
   },
   "peerDependencies": {
     "@solidjs/web": "^2.0.1",
