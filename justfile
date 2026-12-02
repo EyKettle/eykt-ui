@@ -1,18 +1,10 @@
-# Preview site dev server — the library's first consumer
 dev:
     cd preview && pnpm dev
 
-# Library boundary gate: type errors plus rootDir overrun (L4)
 check:
     pnpm run css-types:check
     pnpm run check
 
-# Lint the library and the preview site
-lint:
-    pnpm run lint
-
-# Publish-artifact snapshot gate (L5): the pack manifest must equal the
-# forced-include set plus every git-tracked file under src/
 verify-package:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -34,8 +26,6 @@ verify-package:
         exit 1
     fi
 
-# Version bump plus local tag. Pushing is a separate step that needs
-# explicit approval every time: git push --follow-tags
 release level:
     #!/usr/bin/env bash
     set -euo pipefail
