@@ -2,6 +2,7 @@
 	--extra-animation-properties: unused-slot;
 	--extra-animation-durations: 0s;
 
+	cursor: pointer;
 	transition-property: all, var(--extra-animation-properties);
 	transition-duration: var(--eykt-duration-long), var(--extra-animation-durations);
 
@@ -45,7 +46,6 @@ button {
 	margin: 0;
 	padding: var(--eykt-padding-regular);
 
-	cursor: pointer;
 	border: none;
 	border-radius: var(--eykt-radius-regular);
 	color: var(--eykt-color-on-primary);
