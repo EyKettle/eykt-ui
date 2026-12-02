@@ -49,6 +49,34 @@ button {
 	}
 }
 
+button.secondary {
+	color: var(--eykt-color-on-surface);
+	background-color: var(--eykt-color-surface-container);
+
+	&.hover {
+		filter: none;
+		background-color: var(--eykt-color-surface-container-high);
+	}
+
+	&.press {
+		background-color: var(--eykt-color-surface-container-low);
+	}
+}
+
+button.tertiary {
+	color: var(--eykt-color-on-surface);
+	background-color: rgb(from var(--eykt-color-surface-container) r g b / 0);
+
+	&.hover {
+		filter: none;
+		background-color: var(--eykt-color-surface-container);
+	}
+
+	&.press {
+		background-color: var(--eykt-color-surface-container-lowest);
+	}
+}
+
 input {
 	padding: var(--eykt-space-1) var(--eykt-space-2);
 
