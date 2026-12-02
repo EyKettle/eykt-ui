@@ -11,7 +11,7 @@ verify-package:
     expected=$({
         echo package.json
         for f in README* LICENSE* LICENCE*; do [ -f "$f" ] && echo "$f"; done
-        git ls-files --cached --others --exclude-standard src
+        git ls-files --cached --others --exclude-standard src scripts/icon-tree-shaking
     } | sort -u)
     actual=$(pnpm pack --dry-run --json | node -e '
         let s = "";
