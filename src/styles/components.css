@@ -4,23 +4,23 @@
 
 	transition-property: all, var(--extra-animation-properties);
 	transition-duration: var(--eykt-duration-long), var(--extra-animation-durations);
-}
 
-.interactive.hover {
-	filter: saturate(150%) brightness(110%);
-	transition-property: all, background-color, var(--extra-animation-properties);
-	transition-duration: var(--eykt-duration-long), var(--eykt-duration-short), var(--extra-animation-durations);
-}
+	&.hover {
+		filter: saturate(150%) brightness(110%);
+		transition-property: all, background-color, var(--extra-animation-properties);
+		transition-duration: var(--eykt-duration-long), var(--eykt-duration-short), var(--extra-animation-durations);
+	}
 
-.interactive.press {
-	filter: saturate(75%) brightness(90%);
-	transform: scale(0.96);
-	transition-property: all, background-color, transform, var(--extra-animation-properties);
-	transition-duration: var(--eykt-duration-long), var(--eykt-duration-short), var(--eykt-duration-short), var(--extra-animation-durations);
-}
+	&.press {
+		filter: saturate(75%) brightness(90%);
+		transform: scale(0.96);
+		transition-property: all, background-color, transform, var(--extra-animation-properties);
+		transition-duration: var(--eykt-duration-long), var(--eykt-duration-short), var(--eykt-duration-short), var(--extra-animation-durations);
+	}
 
-.interactive.disable {
-	pointer-events: none;
+	&.disable {
+		pointer-events: none;
+	}
 }
 
 .box {
@@ -41,12 +41,12 @@ button {
 	border-radius: var(--eykt-radius-regular);
 	color: var(--eykt-color-on-primary);
 	background-color: var(--eykt-color-primary);
-}
 
-button.disable {
-	opacity: 0.6;
-	color: var(--eykt-color-on-primary-container);
-	background-color: var(--eykt-color-primary-container);
+	&.disable {
+		opacity: 0.6;
+		color: var(--eykt-color-on-primary-container);
+		background-color: var(--eykt-color-primary-container);
+	}
 }
 
 input {
@@ -56,18 +56,18 @@ input {
 	border-radius: var(--eykt-radius-regular);
 	box-shadow: 0 0 0 1px var(--eykt-color-outline-variant);
 	background-color: var(--eykt-color-surface-container);
-}
 
-input.hover {
-	box-shadow: 0 0 0 3px var(--eykt-color-primary);
+	&.hover {
+		box-shadow: 0 0 0 3px var(--eykt-color-primary);
 
-	--extra-animation-properties: box-shadow;
-	--extra-animation-durations: var(--eykt-duration-short);
-}
+		--extra-animation-properties: box-shadow;
+		--extra-animation-durations: var(--eykt-duration-short);
+	}
 
-input:focus {
-	outline: none;
-	box-shadow: 0 0 0 3px var(--eykt-color-primary);
+	&:focus {
+		outline: none;
+		box-shadow: 0 0 0 3px var(--eykt-color-primary);
+	}
 }
 
 span.icon {
