@@ -9,7 +9,8 @@
   ],
   "license": "UNLICENSED",
   "files": [
-    "src"
+    "src",
+    "scripts/icon-tree-shaking"
   ],
   "exports": {
     ".": {
@@ -26,7 +27,8 @@
     },
     "./composable/*": null,
     "./styles/tokens.css": "./src/styles/tokens.css",
-    "./styles/base.css": "./src/styles/base.css"
+    "./styles/base.css": "./src/styles/base.css",
+    "./icon-tree-shaking": "./scripts/icon-tree-shaking/index.ts"
   },
   "scripts": {
     "theme:generate": "tsx scripts/theme/build.ts",
