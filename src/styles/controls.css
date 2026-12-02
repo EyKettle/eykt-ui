@@ -11,6 +11,7 @@
 	gap: var(--eykt-space-2);
 
 	&.column {
+		align-items: center;
 		flex-direction: row;
 	}
 }
