@@ -31,3 +31,7 @@
 		margin-right: var(--gap);
 	}
 }
+
+.text-padding {
+	margin-inline: 0.25em;
+}
