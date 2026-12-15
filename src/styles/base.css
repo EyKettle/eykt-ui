@@ -74,6 +74,11 @@
   transition-duration: var(--eykt-duration-short), var(--eykt-duration-long);
 }
 
+*::selection {
+  color: var(--eykt-color-on-primary);
+  background-color: var(--eykt-color-primary);
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
