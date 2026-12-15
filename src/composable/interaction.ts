@@ -14,48 +14,70 @@ export function createInteractionState<P extends BaseProps<T>, T extends HTMLEle
 		hovered: false,
 		pressed: false,
 	});
+
+	const setHovered = (hovered: boolean, el: T) => {
+		if (state.hovered === hovered) return;
+		setState((s) => void (s.hovered = hovered));
+		if (hovered) props?.onHover?.(el);
+		else props?.onLeave?.(el);
+	};
 	const handlers = merge(
 		() => ({
 			"aria-disabled": props?.disabled ? "true" : "false",
 		}),
 		{
 			tabindex: 0,
+			"data-isolated": true,
 			onPointerEnter: (e) => {
-				setState((s) => void (s.hovered = true));
-				props?.onHover?.(e.currentTarget);
+				setHovered(true, e.currentTarget);
 			},
 			onPointerLeave: (e) => {
-				setState((s) => void (s.hovered = false));
-				props?.onLeave?.(e.currentTarget);
+				setHovered(false, e.currentTarget);
+			},
+			onPointerOver: (e) => {
+				setHovered(!isIsolatedEvent(e), e.currentTarget);
 			},
 			onPointerDown: (e) => {
-				if (e.button !== 0) return;
+				if (e.button !== 0 || isIsolatedEvent(e)) return;
 				e.currentTarget.setPointerCapture(e.pointerId);
 				setState((s) => void (s.pressed = true));
 				props?.onPress?.(e.currentTarget);
 			},
 			onPointerUp: (e) => {
 				if (e.button !== 0) return;
+				if (isIsolatedEvent(e)) {
+					setState((s) => void (s.pressed = false));
+					return;
+				}
 				e.currentTarget.releasePointerCapture(e.pointerId);
 				setState((s) => void (s.pressed = false));
 				props?.onRelease?.(e.currentTarget);
 			},
-			onTouchStart: () =>
+			onTouchStart: (e) => {
+				if (isIsolatedEvent(e)) return;
 				setState((state) => {
 					state.hovered = true;
 					state.pressed = true;
-				}),
-			onTouchEnd: () =>
+				});
+			},
+			onTouchEnd: (e) => {
+				if (isIsolatedEvent(e)) {
+					setState((s) => void (s.pressed = false));
+					return;
+				}
 				setState((state) => {
 					state.hovered = false;
 					state.pressed = false;
-				}),
+				});
+			},
 			onPointerMove: (e) => {
-				if (!options?.draggable) e.preventDefault();
+				if (!options?.draggable && !isIsolatedEvent(e)) e.preventDefault();
 			},
 			onClick: (e) => {
 				const pointedElement = document.elementFromPoint(e.x, e.y);
-				const focusThis = e.currentTarget.contains(pointedElement);
+				const focusThis =
+					e.currentTarget.contains(pointedElement) &&
+					!isIsolatedEvent({ target: pointedElement, currentTarget: e.currentTarget });
 				if (props?.onCall && focusThis) {
 					props.onCall(e.currentTarget);
 				}
@@ -115,4 +137,10 @@ export function createInteractionState<P extends BaseProps<T>, T extends HTMLEle
 		press: () => setState((s) => void (s.pressed = true)),
 		release: () => setState((s) => void (s.pressed = false)),
 	};
+}
+
+function isIsolatedEvent(e: { target: EventTarget | null; currentTarget: HTMLElement }) {
+	const target = e.target as Element | null;
+	const boundary = target?.closest?.("[data-isolated]");
+	return !!boundary && boundary !== e.currentTarget && e.currentTarget.contains(boundary);
 }
