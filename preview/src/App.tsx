@@ -1,3 +1,4 @@
+import "eykt-ui/index.css";
 import "./App.css";
 import { setLocale, t } from "#i18n";
 import { Button } from "eykt-ui";

@@ -26,8 +26,7 @@
       "types": "./src/controls/*.tsx"
     },
     "./composable/*": null,
-    "./styles/tokens.css": "./src/styles/tokens.css",
-    "./styles/base.css": "./src/styles/base.css",
+    "./index.css": "./src/styles/index.css",
     "./icon-tree-shaking": "./scripts/icon-tree-shaking/index.ts"
   },
   "scripts": {

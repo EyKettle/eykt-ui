@@ -1,40 +1,44 @@
-:root {
-    color-scheme: light dark;
-}
+@layer eykt-ui, app;
 
-body {
-    margin: 0;
-    font-family:
-        system-ui,
-        -apple-system,
-        sans-serif;
-}
+@layer app {
+    :root {
+        color-scheme: light dark;
+    }
 
-.preview {
-    max-width: 60rem;
-    margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
-}
+    body {
+        margin: 0;
+        font-family:
+            system-ui,
+            -apple-system,
+            sans-serif;
+    }
 
-.preview>h1 {
-    margin: 0 0 2rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-}
+    .preview {
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+    }
 
-.empty {
-    opacity: 0.6;
-}
+    .preview>h1 {
+        margin: 0 0 2rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
 
-.demo {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #8884;
-}
+    .empty {
+        opacity: 0.6;
+    }
 
-.demo>h2 {
-    margin: 0 0 1rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    opacity: 0.7;
+    .demo {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #8884;
+    }
+
+    .demo>h2 {
+        margin: 0 0 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        opacity: 0.7;
+    }
 }
