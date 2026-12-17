@@ -25,7 +25,7 @@
 }
 
 .box {
-	display: block;
+	display: flex;
 	padding: var(--eykt-padding-regular);
 
 	border-radius: var(--eykt-radius-medium);
