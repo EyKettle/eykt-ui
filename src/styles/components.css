@@ -113,17 +113,14 @@ span.icon {
 	align-items: center;
 
 	position: relative;
-	font-size: 1.25em;
+	font-size: 1em;
 	width: 1em;
+	height: 1em;
 	align-self: center;
 	place-items: center;
-	vertical-align: text-bottom;
-	vertical-align: center;
 
 	&::before {
 		content: attr(data-icon);
 		align-self: center;
-		vertical-align: text-bottom;
-		vertical-align: center;
 	}
 }
