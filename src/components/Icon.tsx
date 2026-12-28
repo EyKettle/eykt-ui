@@ -8,7 +8,14 @@ interface Props extends BaseProps<HTMLSpanElement> {
 const Icon: Component<Props> = (props) => {
 	const restProps = omit(props, "class", "variant", "id");
 	const style = createMemo(() => `material-symbols-${props.variant ?? "outlined"}`);
-	return <span {...restProps} class={[props.class, style(), "icon"]} data-icon={props.id} />;
+	return (
+		<span
+			aria-hidden="true"
+			{...restProps}
+			class={[props.class, style(), "icon"]}
+			data-icon={props.id}
+		/>
+	);
 };
 
 export default Icon;
