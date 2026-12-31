@@ -38,11 +38,13 @@
   },
   "peerDependencies": {
     "@solidjs/web": "^2.0.1",
-    "solid-js": "^2.0.1"
+    "solid-js": "^2.0.1",
+    "material-symbols-baseline": "^0.2.3"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
     "eslint-plugin-solid": "^0.20.0",
+    "material-symbols-baseline": "^0.2.3",
     "oxfmt": "^0.75.0",
     "oxlint": "^1.94.0",
     "sass": "^1.108.2",
