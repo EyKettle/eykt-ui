@@ -1,9 +1,10 @@
 import { Component, createMemo, omit } from "solid-js";
 import { BaseProps } from "../composable/baseFrame";
+import { IconName } from "material-symbols-baseline";
 
 interface Props extends BaseProps<HTMLSpanElement> {
 	variant?: "outlined" | "rounded" | "sharp";
-	id: string;
+	id: IconName;
 }
 const Icon: Component<Props> = (props) => {
 	const restProps = omit(props, "class", "variant", "id");
